@@ -392,27 +392,34 @@ mindmap
 
 ```bash
 # 1. Clone repository
-git clone <repo-url>
+git clone https://github.com/Bhardwaj-Saurabh/Betty-Bird-Boutique_Customer-Service-Agent.git
 cd Betty-Bird-Boutique_Customer-Service-Agent
 
 # 2. Configure environment
 cp .env.example .env
 # Edit .env with your GCP credentials
 
-# 3. Install dependencies
-pip install -r starter/requirements.txt
+# 3. Install dependencies (using uv)
+uv sync
 
-# 4. Verify setup
-python test_credentials.py
+# 4. Start MCP Toolbox server (Terminal 1)
+cd starter
+# Linux/Mac:
+./toolbox --tools-file tools.yaml --port 3000
+# Windows:
+.\toolbox.exe --tools-file tools.yaml --port 3000
 
-# 5. Start MCP Toolbox server
-cd starter && ./toolbox.exe --tools-file tools.yaml --port 3000 &
-
-# 6. Run agent
-cd starter && uv run adk web
+# 5. Run agent (Terminal 2)
+cd Betty-Bird-Boutique_Customer-Service-Agent
+uv run adk web .
 ```
 
-Visit http://localhost:8000 to interact with the agent.
+Visit http://127.0.0.1:8000 and select **`starter`** to interact with the agent.
+
+### Windows Notes
+
+- If you encounter Unicode encoding errors, the emoji characters in debug prints have been removed for Windows compatibility
+- Ensure your Cloud SQL instance has your IP address authorized under **Connections > Networking**
 
 ---
 
@@ -454,6 +461,18 @@ test_cases = [
 
 **Validation Results**: ✅ All 5 test cases passed with correct tool selection
 
+### Test Evidence Screenshots
+
+| Test | Question | Tool Used |
+|------|----------|-----------|
+| Q1 | "When are you open on Thursday?" | Vertex AI Search |
+| Q2 | "Who is Betty?" | Vertex AI Search |
+| Q3 | "What kind of bird did she own?" | Google Search |
+| Q4 | "What do they eat?" | Google Search |
+| Q5 | "Can I buy that from you?" | MySQL Database |
+
+Screenshots available in `starter/static/` directory.
+
 ---
 
 ## 📁 Project Structure
@@ -467,14 +486,18 @@ Betty-Bird-Boutique_Customer-Service-Agent/
 │   ├── search_agent.py        # Google Search grounding agent
 │   ├── tools.yaml             # MCP Toolbox tool definitions
 │   ├── docs/                  # PDF documents for RAG
+│   │   ├── betty_db.sql       # Database schema and seed data
 │   │   ├── bettys-history.pdf
 │   │   ├── bettys-hours.pdf
 │   │   └── bettys-staff.pdf
-│   └── toolbox.exe            # MCP Toolbox server binary
+│   ├── static/                # Test evidence screenshots
+│   │   ├── Q1.png - Q5.png    # Assessment test results
+│   └── toolbox.exe            # MCP Toolbox server binary (Windows)
 ├── .env.example               # Environment configuration template
-├── test_credentials.py        # GCP setup verification script
+├── test_datastore.py          # Vertex AI Search test script
+├── upload_and_import_docs.py  # Document upload utility
+├── pyproject.toml             # Python project configuration
 ├── SETUP.md                   # Detailed setup guide
-├── CLAUDE.md                  # Project requirements
 └── README.md                  # This file
 ```
 
