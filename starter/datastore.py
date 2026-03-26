@@ -97,7 +97,7 @@ def search_store_documents(query: str) -> str:
   import os
   from dotenv import load_dotenv
 
-  print(f"\n🔍 DEBUG: search_store_documents called with query: {query}")
+  print(f"\n[DEBUG] search_store_documents called with query: {query}")
 
   load_dotenv(override=True)
 
@@ -108,14 +108,14 @@ def search_store_documents(query: str) -> str:
   engine_id = os.getenv("DATASTORE_ENGINE_ID")
   datastore_id = os.getenv("DATASTORE_ID")
 
-  print(f"🔍 DEBUG: Config - Project: {project_id}, Location: {location}, Datastore: {datastore_id}")
+  print(f"[DEBUG] Config - Project: {project_id}, Location: {location}, Datastore: {datastore_id}")
 
   try:
     results = search(project_id, location, engine_id, query, datastore_id)
-    print(f"✅ DEBUG: Found {len(results)} results")
+    print(f"[DEBUG] Found {len(results)} results")
     # Format results as a single string
     return "\n\n".join(results)
   except Exception as e:
     error_msg = f"Error searching datastore: {str(e)}"
-    print(f"❌ DEBUG: {error_msg}")
+    print(f"[ERROR] {error_msg}")
     return error_msg
