@@ -1,0 +1,23 @@
+sources:
+  mysql_betty:
+    kind: mysql
+    host: ${MYSQL_HOST}
+    port: 3306
+    user: ${MYSQL_USER}
+    password: ${MYSQL_PASSWORD}
+    database: ${MYSQL_DATABASE}
+
+tools:
+  get-product-price:
+    kind: mysql-sql
+    source: mysql_betty
+    description: "Look up the price of a product by its name from Betty's Bird Boutique inventory"
+    parameters:
+      - name: product_name
+        type: string
+        description: "The name of the product to search for (partial matches allowed)"
+    statement: |
+      SELECT product_name, price
+      FROM products
+      WHERE product_name LIKE CONCAT('%', ?, '%')
+      LIMIT 5
